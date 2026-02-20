@@ -5,6 +5,7 @@ import "./globals.css";
 import { SidePanel } from "./components/SidePanel";
 import { NavBar } from "./components/NavBar";
 import { Box } from "@mui/material";
+import Providers from "./providers";
 
 // import { AppRouterCacheProvider } from '@mui/material-nextjs/v15-appRouter';
 
@@ -30,6 +31,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <Providers>
         {/* <AppRouterCacheProvider> */}
       <Box sx={{ display: 'flex' }}>
         <NavBar/>
@@ -41,6 +43,7 @@ export default function RootLayout({
           </Box>
       </Box>
       {/* </AppRouterCacheProvider> */}
+      </Providers>
       </body>
     </html>
   );
