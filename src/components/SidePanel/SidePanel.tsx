@@ -14,10 +14,10 @@ import { useRouter , usePathname} from 'next/navigation';
 
 
 const menuItems = [
-  { label: "Overview", icon: HomeIcon,path: '/overview' },
+  // { label: "Overview", icon: HomeIcon,path: '/overview' },
   { label: "Boards", icon: GridViewIcon ,path: '/boards'},
   { label: "Backlog", icon: ListIcon,path: '/work-item'},
-  { label: "Sprints", icon: TimelineIcon,path: '/sprints'},
+  { label: "Todo", icon: TimelineIcon,path: '/todo'},
   { label: "Queries", icon: SearchIcon,path: '/queries'},
   { label: "Delivery Plans", icon: TrendingUpIcon,path: '/delivery-plans'},
   { label: "Analytic view", icon: TrendingUpIcon,path: '/analytic-view'},
