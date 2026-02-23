@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { MainBoard } from "./components/MainBoard";
+import { Backlog } from "../../components/Backlog";
 
 
 
@@ -14,7 +14,8 @@ export default function Home() {
   return (
     <div >
       <main >
-       <MainBoard/>
+       
+       <Backlog/>
       </main>
     </div>
   );

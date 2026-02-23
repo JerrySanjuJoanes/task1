@@ -2,8 +2,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { SidePanel } from "./components/SidePanel";
-import { NavBar } from "./components/NavBar";
+import { SidePanel } from "../components/SidePanel";
+import { NavBar } from "../components/NavBar";
 import { Box } from "@mui/material";
 import Providers from "./providers";
 
