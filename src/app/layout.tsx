@@ -32,18 +32,18 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <Providers>
-        {/* <AppRouterCacheProvider> */}
-      <Box sx={{ display: 'flex' }}>
-        <NavBar/>
-        <Box sx={{display:'flex'}}>
-          <SidePanel/>
-        </Box>
-          <Box sx={{display:'flex',overflow:'auto'}}>
-            {children}
+          {/* <AppRouterCacheProvider> */}
+          <Box sx={{ display: 'flex' }}>
+            <NavBar/>
+            <Box sx={{display:'flex'}}>
+              <SidePanel/>
+            </Box>
+            <Box sx={{display:'flex',overflow:'auto'}}>
+              {children}
+            </Box>
           </Box>
-      </Box>
-      {/* </AppRouterCacheProvider> */}
-      </Providers>
+          {/* </AppRouterCacheProvider> */}
+        </Providers>
       </body>
     </html>
   );
