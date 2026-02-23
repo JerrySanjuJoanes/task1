@@ -56,14 +56,14 @@ const handleSubmit = async () => {
 
   try {
     const payload = {
-      todo: newTodo, // ✅ correct value
+      todo: newTodo, 
       completed: false,
       userId: 5,
     };
 
     const response = await writeTodo(payload);
 
-    // ✅ Update UI immediately
+    
     setTodos((prev) => [...prev, response]);
 
     setNewTodo("");
