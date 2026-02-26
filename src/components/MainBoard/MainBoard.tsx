@@ -1,7 +1,7 @@
 'use client'
 
 import { Box, Button, Card, CardActions, CardContent, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, Paper, Stack, TextField, Typography } from '@mui/material'
-import React, { useState } from 'react'
+import React, { useState , useCallback} from 'react'
 import AddIcon from '@mui/icons-material/Add';
 
 
@@ -13,6 +13,7 @@ import {
   updateTask,
   moveNext,
 } from "@/features/tasks/tasksSlice";
+import { SearchBox } from '../Searchbar/SearchBox';
 
 
 type Task = {
@@ -24,6 +25,12 @@ type Task = {
 }
 
 
+const statuses = [
+  { title: "New", key: "new" },
+  { title: "Active", key: "active" },
+  { title: "Ready for Testing", key: "ready" },
+  { title: "Closed", key: "closed" },
+];
 
 export const MainBoard = () => {
 
@@ -32,12 +39,6 @@ const tasks = useSelector(
   (state: RootState) => state.tasks.list
 );
 
-const statuses = [
-  { title: "New", key: "new" },
-  { title: "Active", key: "active" },
-  { title: "Ready for Testing", key: "ready" },
-  { title: "Closed", key: "closed" },
-];
 
 
   const [editDialog, setEditDialog] = useState(false);
@@ -51,30 +52,29 @@ const [taskAssignedTo, setTaskAssignedTo] = useState("");
 const [taskDeadline, setTaskDeadline] = useState("");
 
 
-   const handleEditOpen = (task: Task) => {
-  setSelectedTask(task);
-  setTaskTitle(task.title);
-  setTaskCreatedBy(task.createdBy);
-  setTaskAssignedTo(task.assignedTo);
-  setTaskDeadline(task.deadline);
-  setEditDialog(true);
-};
+  const handleEditOpen = useCallback((task: Task) => {
+    setSelectedTask(task);
+    setTaskTitle(task.title);
+    setTaskCreatedBy(task.createdBy);
+    setTaskAssignedTo(task.assignedTo);
+    setTaskDeadline(task.deadline);
+    setEditDialog(true);
+  }, []);
 
- const handleEditSave = () => {
-  if (!selectedTask) return;
+  const handleEditSave = useCallback(() => {
+    if (!selectedTask) return;
+    dispatch(
+      updateTask({
+        ...selectedTask,
+        title: taskTitle,
+        createdBy: taskCreatedBy,
+        assignedTo: taskAssignedTo,
+        deadline: taskDeadline,
+      })
+    );
+    setEditDialog(false);
+  }, [selectedTask, taskTitle, taskCreatedBy, taskAssignedTo, taskDeadline, dispatch]);
 
-  dispatch(
-    updateTask({
-      ...selectedTask,
-      title: taskTitle,
-      createdBy: taskCreatedBy,
-      assignedTo: taskAssignedTo,
-      deadline: taskDeadline,
-    })
-  );
-
-  setEditDialog(false);
-};
 
   const handleAddOpen = (status: string) => {
   setSelectedStatus(status);
@@ -118,6 +118,7 @@ const handleDeleteConfirm = () => {
   return (
     <Box sx={{ p: 10, overflowX: "auto" }}>
       <h1>Main Board</h1>
+      
       <Stack direction="row" spacing={3} sx={{ minWidth: "1000px" }}>
        {statuses.map((column) => {
   const columnTasks = tasks.filter(

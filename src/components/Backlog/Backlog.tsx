@@ -14,6 +14,7 @@ import {
   Button,
   Typography,
 } from "@mui/material";
+import { useMemo } from "react";
 
 export const Backlog = () => {
   const tasks = useSelector(
@@ -21,9 +22,11 @@ export const Backlog = () => {
   );
 
   
-  const backlogTasks = tasks.filter(
-    (task) => task.status !== "closed"
-  );
+  const backlogTasks = useMemo(() => {
+    const filteredTasks = tasks.filter((task) => task.status !== "closed");
+    console.log("Backlog tasks recalculated:", filteredTasks);
+    return filteredTasks;
+  }, [tasks]);
 
   return (
     <Box sx={{ p: 5 }}>
