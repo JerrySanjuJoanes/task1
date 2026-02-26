@@ -1,8 +1,15 @@
+'use client';
 import React from 'react'
-import { AppBar, IconButton, Toolbar, Typography } from '@mui/material'
+import { AppBar, Button, IconButton, Toolbar, Typography } from '@mui/material'
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
+import {  useRouter } from 'next/navigation';
 
 export const NavBar = () => {
+  const router = useRouter();
+   const logout = () => {
+    sessionStorage.removeItem("token");
+    router.replace("/login");
+  };
   return (
      <AppBar
         position="fixed"
@@ -19,6 +26,7 @@ export const NavBar = () => {
           <IconButton color="inherit">
             <AccountCircleIcon />
           </IconButton>
+          <Button color="inherit"  onClick={logout}>Logout</Button>
         </Toolbar>
       </AppBar>
   )

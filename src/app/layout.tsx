@@ -6,6 +6,8 @@ import { SidePanel } from "../components/SidePanel";
 import { NavBar } from "../components/NavBar";
 import { Box } from "@mui/material";
 import Providers from "./providers";
+import { ProtectedRoute } from "@/components/ProtectedRoute";
+import { usePathname } from "next/navigation";
 
 // import { AppRouterCacheProvider } from '@mui/material-nextjs/v15-appRouter';
 
@@ -20,29 +22,38 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const PUBLIC_ROUTES = ["/login"];
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+    const pathname = usePathname();
+  const isPublicRoute = PUBLIC_ROUTES.includes(pathname);
   return (
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <Providers>
-          {/* <AppRouterCacheProvider> */}
-          <Box sx={{ display: 'flex' }}>
-            <NavBar/>
-            <Box sx={{display:'flex'}}>
-              <SidePanel/>
-            </Box>
-            <Box sx={{display:'flex',overflow:'auto'}}>
-              {children}
-            </Box>
-          </Box>
-          {/* </AppRouterCacheProvider> */}
+          <ProtectedRoute>
+            {isPublicRoute ? (
+            
+              <>{children}</>
+            ) : (
+              
+              <Box sx={{ display: "flex" }}>
+                <NavBar />
+                <Box sx={{ display: "flex" }}>
+                  <SidePanel />
+                </Box>
+                <Box sx={{ display: "flex", overflow: "auto" }}>
+                  {children}
+                </Box>
+              </Box>
+            )}
+          </ProtectedRoute>
         </Providers>
       </body>
     </html>
