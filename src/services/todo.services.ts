@@ -6,11 +6,11 @@ export const useWorkItemsService = () => {
   const { get, post } = useAPI();
 
   const getTodos = async () => {
-    return await get("/");
+    return await get("todos/");
   };
 
   const writeTodo = async (payload: any) => {
-    return await post("/add", payload);
+    return await post("todos/add", payload);
   };
 
   return {

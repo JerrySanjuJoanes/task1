@@ -20,7 +20,7 @@ export const Backlog = () => {
     (state: RootState) => state.tasks.list
   );
 
-  // Filter: exclude "closed" tasks
+  
   const backlogTasks = tasks.filter(
     (task) => task.status !== "closed"
   );

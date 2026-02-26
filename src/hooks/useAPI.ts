@@ -1,10 +1,9 @@
-import axios from 'axios'
-
-const api = axios.create({
-    baseURL:'https://dummyjson.com/todos'
-})
+import { api } from "@/services/api"
 
 export const useAPI = () => {
+
+    
+
     const get = async (url:string) =>{
         try{
             const response = await api.get(url)
